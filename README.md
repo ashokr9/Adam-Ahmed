@@ -1,28 +1,36 @@
 # TBC AI
 
-A local construction management demo for Touch Bridge Contracting LLC. Explore attendance, payroll estimates, staffing and project progress across five fictional UAE sites.
+A local construction operations demo for Touch Bridge Contracting LLC. It brings attendance, staffing, payroll estimates, project progress, and Excel reporting together across five fictional UAE sites.
+
+## How it works
+
+A Node.js server serves the browser dashboard and stores synthetic records in SQLite. The conversational assistant uses local rules by default. A configured language model provider can receive questions when optional routing is enabled. Financial calculations stay local.
 
 ## Run on Windows
 
 1. Install Node.js 24 or later with built-in SQLite support.
-2. Download and extract this repository or clone it with Git.
-3. Double-click **START_TBC_AI.bat**. Keep the console open while using the app.
+2. Clone or download this repository.
+3. Double-click `START_TBC_AI.bat` and keep the console open while using the app.
 
-If the browser does not open, visit [the local dashboard](http://127.0.0.1:4185/). Demo credentials are generated in `local/accounts.txt` on first launch. Close the console to stop. No npm installation is required.
+If the browser does not open automatically, visit [the local dashboard](http://127.0.0.1:4185/). The first launch generates demo credentials in `local/accounts.txt`. Close the console to stop the server. No npm installation is required.
 
 ## Try it
 
-- Switch between attendance trends, site allocation and project budgets.
-- Ask the assistant “Who was absent today?” and follow up with “What about yesterday?”
+- Compare attendance trends, site allocation, and project budgets.
+- Ask “Who was absent today?” and then “What about yesterday?” to try a follow-up question.
 - Review a proposed attendance correction before saving.
-- Export a filtered Excel sheet or a complete operations workbook.
+- Export a filtered Excel sheet or the complete operations workbook.
 
-## Design and limitations
+## Testing
 
-Node.js serves the browser interface and stores synthetic records in SQLite. The assistant uses local rules by default. Optional model routing can send questions to a configured provider. Financial calculations stay local. The payroll and forecasting assumptions are illustrative.
+Run from the project root. The tests use isolated databases.
 
-Keep the generated `local/` directory, downloaded reports and any provider credentials private. Use only synthetic records. This demo is designed for a trusted local computer.
+```powershell
+node --test test.mjs
+```
 
-## Tests
+## Design trade-offs and next steps
 
-Run `node --test test.mjs` in the project folder. Tests use isolated databases.
+Local rules let reviewers try the assistant with only Node.js and demo data. Payroll and forecasting assumptions are illustrative. A next step would be to test representative questions against expected answers and record where the local rules need more coverage.
+
+Use synthetic records and run the demo on a trusted local computer. Keep the generated `local/` directory, downloaded reports, and provider credentials private.
