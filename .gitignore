@@ -1,0 +1,8 @@
+local/
+qa/
+*.sqlite*
+*.log
+.env*
+*.zip
+accounts.txt
+node_modules/
